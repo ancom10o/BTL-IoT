@@ -105,7 +105,12 @@ void updatePumpSwitchUi() {
 
 // ===== Gửi dữ liệu lên Blynk định kỳ =====
 void sendToBlynk(){
-  if (soilLatest >= 0)   Blynk.virtualWrite(V1, soilLatest);
+  if (soilLatest >= 0) {
+    Blynk.virtualWrite(V1, soilLatest); // gốc ADC ( analyst to digital converter )
+    int soilPercent = map(soilLatest, 3600, 1400, 0, 100); // map sang %
+    soilPercent = constrain(soilPercent, 0, 100);
+    Blynk.virtualWrite(V6, soilPercent); // gửi dạng %
+  }
   if (!isnan(tempLatest)) Blynk.virtualWrite(V2, tempLatest);
   if (!isnan(humLatest))  Blynk.virtualWrite(V3, humLatest);
 }
